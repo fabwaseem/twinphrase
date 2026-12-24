@@ -1,0 +1,16 @@
+1
+00:00:01,000 --> 00:00:03,800
+Good coffee starts with fresh water.
+
+2
+00:00:04,200 --> 00:00:07,600
+Fill the water tank, lock the portafilter,
+and press Brew.
+
+3
+00:00:08,000 --> 00:00:10,400
+40 seconds later, you are ready.
+
+4
+00:00:11,000 --> 00:00:14,000
+<i>Velora One. Espresso, without the wait.</i>

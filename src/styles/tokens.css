@@ -1,0 +1,381 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Copyright (C) 2026 Waseem Anjum */
+
+@import "tailwindcss";
+@import "@fontsource-variable/noto-sans/wdth.css";
+@import "@fontsource-variable/noto-sans/wdth-italic.css";
+@import "@fontsource-variable/noto-sans-arabic";
+@import "@fontsource-variable/noto-sans-hebrew";
+@import "@fontsource-variable/noto-sans-thai";
+@import "@fontsource-variable/noto-sans-devanagari";
+@import "@fontsource-variable/noto-sans-jp";
+@import "@fontsource-variable/noto-sans-kr";
+@import "@fontsource-variable/noto-sans-sc";
+@import "@fontsource-variable/noto-sans-tc";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  --desk: #ecedea;
+  --page: #fcfcfa;
+  --raised: #ffffff;
+  --ink: #1a1c20;
+  --ink-2: #54575e;
+  --ink-3: #6b6e75;
+  --rule: #dcddd8;
+  --edge: #8a8d92;
+  --hover: #f0f1ed;
+  --press: #e4e5e0;
+  --vermilion: #c8341a;
+  --wash: #fbeae5;
+  --active: #ffffff;
+  --fold: rgb(26 28 32 / 0.075);
+  --shadow: 0 1px 2px rgb(26 28 32 / 0.08), 0 10px 32px rgb(26 28 32 / 0.16);
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --desk: #161618;
+  --page: #1f1f22;
+  --raised: #29292d;
+  --ink: #ecebe6;
+  --ink-2: #b5b4af;
+  --ink-3: #95938f;
+  --rule: #36363b;
+  --edge: #717176;
+  --hover: #29292d;
+  --press: #36363b;
+  --vermilion: #ff7256;
+  --wash: #3b2520;
+  --active: #27272b;
+  --fold: rgb(0 0 0 / 0.34);
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 36px rgb(0 0 0 / 0.5);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-desk: var(--desk);
+  --color-page: var(--page);
+  --color-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-rule: var(--rule);
+  --color-edge: var(--edge);
+  --color-hover: var(--hover);
+  --color-press: var(--press);
+  --color-vermilion: var(--vermilion);
+  --color-wash: var(--wash);
+  --color-active: var(--active);
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-white: #fff;
+  --color-black: #000;
+  --font-sans:
+    "Noto Sans Variable", "Noto Sans Arabic Variable", "Noto Sans Hebrew Variable", "Noto Sans Thai Variable",
+    "Noto Sans Devanagari Variable", "Noto Sans JP Variable", "Noto Sans KR Variable", "Segoe UI", sans-serif;
+  --text-11: 11px;
+  --text-12: 12px;
+  --text-13: 13px;
+  --text-14: 14px;
+  --text-15: 15px;
+  --text-18: 18px;
+  --text-22: 22px;
+  --text-28: 28px;
+  --radius-*: initial;
+  --radius-s: 3px;
+  --radius-m: 5px;
+  --radius-l: 8px;
+  --shadow-*: initial;
+  --shadow-pop: var(--shadow);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    overflow: hidden;
+  }
+  body {
+    background: var(--desk);
+    color: var(--ink);
+    font: 13px / 1.45 var(--font-sans);
+    font-synthesis: none;
+    user-select: none;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* The same characters are drawn differently in each of these languages. */
+  :lang(ja) {
+    font-family: "Noto Sans Variable", "Noto Sans JP Variable", "Yu Gothic UI", sans-serif;
+  }
+  :lang(ko) {
+    font-family: "Noto Sans Variable", "Noto Sans KR Variable", "Malgun Gothic", sans-serif;
+  }
+  :lang(zh) {
+    font-family: "Noto Sans Variable", "Noto Sans SC Variable", "Microsoft YaHei UI", sans-serif;
+  }
+  :lang(zh-TW),
+  :lang(zh-HK),
+  :lang(zh-Hant) {
+    font-family: "Noto Sans Variable", "Noto Sans TC Variable", "Microsoft JhengHei UI", sans-serif;
+  }
+  :lang(ar),
+  :lang(fa),
+  :lang(ur),
+  :lang(ps) {
+    font-family: "Noto Sans Arabic Variable", "Noto Sans Variable", "Segoe UI", sans-serif;
+  }
+  :lang(ja) .text,
+  :lang(zh) .text,
+  :lang(ko) .text,
+  .text:lang(ja),
+  .text:lang(zh),
+  .text:lang(ko) {
+    line-break: strict;
+    word-break: normal;
+  }
+  .text:lang(ko) {
+    word-break: keep-all;
+  }
+  .text:lang(ar),
+  .text:lang(fa),
+  .text:lang(ur) {
+    font-size: 1.12em;
+  }
+  :focus-visible {
+    outline: 2px solid var(--vermilion);
+    outline-offset: 1px;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--vermilion) 24%, transparent);
+  }
+  button,
+  input,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+  button {
+    cursor: default;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--edge) 60%, transparent) transparent;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Guide words, scores and column heads. */
+  .guide {
+    font-stretch: 75%;
+    font-weight: 650;
+    letter-spacing: 0.005em;
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+  .kbd {
+    font-size: 11px;
+    line-height: 16px;
+    padding: 0 4px;
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    color: var(--ink-3);
+    background: var(--page);
+    white-space: nowrap;
+  }
+  .text {
+    user-select: text;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .control {
+    height: 28px;
+    border: 1px solid var(--edge);
+    border-radius: 5px;
+    background: var(--raised);
+    padding: 0 9px;
+    min-width: 0;
+  }
+  .control::placeholder {
+    color: var(--ink-3);
+  }
+  .control:focus-visible {
+    outline: 2px solid var(--vermilion);
+    outline-offset: -1px;
+  }
+  /* A tag: a small label cut to a point on the side it opens or closes. */
+  .tag {
+    display: inline-block;
+    font-size: 0.72em;
+    line-height: 1.45;
+    font-stretch: 75%;
+    font-weight: 600;
+    padding: 0 0.55em;
+    margin: 0 1px;
+    color: var(--ink-2);
+    background: var(--press);
+    vertical-align: 0.08em;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+  }
+  .tag[data-kind="o"] {
+    clip-path: polygon(0 0, calc(100% - 0.45em) 0, 100% 50%, calc(100% - 0.45em) 100%, 0 100%);
+    padding-right: 0.85em;
+  }
+  .tag[data-kind="c"] {
+    clip-path: polygon(0.45em 0, 100% 0, 100% 100%, 0.45em 100%, 0 50%);
+    padding-left: 0.85em;
+  }
+  [dir="rtl"] .tag[data-kind="o"],
+  [dir="rtl"] .tag[data-kind="c"] {
+    transform: scaleX(-1);
+  }
+  [dir="rtl"] .tag > span {
+    display: inline-block;
+  }
+  [dir="rtl"] .tag[data-kind="o"] > span,
+  [dir="rtl"] .tag[data-kind="c"] > span {
+    transform: scaleX(-1);
+  }
+  .tag.ProseMirror-selectednode,
+  .tag:hover {
+    background: var(--ink);
+    color: var(--page);
+  }
+  .tag[data-missing] {
+    background: var(--ink);
+    color: var(--page);
+  }
+  .space {
+    position: relative;
+  }
+  .space::after {
+    content: "·";
+    position: absolute;
+    inset: 0;
+    text-align: center;
+    color: var(--ink-3);
+  }
+  .misspelt {
+    text-decoration: underline wavy var(--ink-2) 1px;
+    text-underline-offset: 3px;
+  }
+  .issue {
+    background: var(--press);
+    border-radius: 2px;
+  }
+  .hit {
+    background: color-mix(in srgb, var(--vermilion) 22%, transparent);
+    border-radius: 2px;
+  }
+  .ProseMirror {
+    outline: none;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    user-select: text;
+    min-height: 1.75em;
+  }
+  .ProseMirror-separator {
+    display: inline !important;
+    border: none !important;
+    margin: 0 !important;
+    width: 0 !important;
+    height: 0 !important;
+  }
+  .popup {
+    background: var(--raised);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    outline: none;
+    transition:
+      opacity 120ms ease-out,
+      transform 120ms ease-out;
+    transform-origin: var(--transform-origin);
+  }
+  .popup[data-starting-style],
+  .popup[data-ending-style] {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  .item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 28px;
+    padding: 3px 10px;
+    margin: 0 4px;
+    border-radius: 5px;
+    outline: none;
+  }
+  .item[data-highlighted] {
+    background: var(--press);
+  }
+  .item[data-disabled] {
+    color: var(--ink-3);
+  }
+  @keyframes tie {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+  .tie {
+    stroke-dasharray: 1;
+    animation: tie 180ms ease-out;
+  }
+}
+
+/* Windows contrast themes keep only text and borders, so what was said by a fill gets a line. */
+@media (forced-colors: active) {
+  button.bg-ink {
+    forced-color-adjust: none;
+    background: ButtonText;
+    color: ButtonFace;
+  }
+  button.bg-ink:disabled {
+    background: ButtonFace;
+    color: GrayText;
+    outline: 1px solid GrayText;
+  }
+  [role="tab"][aria-selected="true"],
+  [aria-current],
+  [aria-pressed="true"],
+  [role="row"][aria-selected="true"],
+  .item[data-highlighted] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+  [data-meter] {
+    forced-color-adjust: none;
+    border: 1px solid CanvasText;
+    background: Canvas;
+  }
+  [data-meter] > .bg-ink,
+  [data-mark] {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+  [data-meter] > .bg-edge {
+    background: GrayText;
+    opacity: 1;
+  }
+  .tag {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+  :focus-visible {
+    outline: 3px solid Highlight !important;
+  }
+}

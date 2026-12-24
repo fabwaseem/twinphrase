@@ -1,0 +1,18 @@
+{
+  "home": {
+    "title": "My machine",
+    "ready": "Ready to brew",
+    "heating": "Heating up: {percent}%",
+    "tankLow": "The water tank is almost empty.",
+    "descale": "Time to descale the boiler"
+  },
+  "actions": {
+    "brew": "Brew an espresso",
+    "stop": "Stop",
+    "rinse": "Rinse the brew group"
+  },
+  "errors": {
+    "offline": "Your phone cannot reach the machine. Move closer and try again.",
+    "noWater": "Fill the water tank, then press {button}."
+  }
+}
